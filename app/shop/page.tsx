@@ -26,7 +26,7 @@ export default async function ShopPage() {
           <a className="active" href="/shop" aria-current="page">
             Shop
           </a>
-          <a href="/shop">Collections</a>
+          <a href="/archive">Archive</a>
         </nav>
         <a className="shopLogo" href="/" aria-label="Trouvé home">
           TROUVÉ
@@ -45,6 +45,7 @@ export default async function ShopPage() {
         <a className="active" href="/shop" aria-current="page">
           Shop
         </a>
+        <a href="/archive">Archive</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
@@ -99,7 +100,7 @@ export default async function ShopPage() {
       </section>
 
       <footer className="shopFooter">
-        <span>Luxury vintage, thoughtfully found</span>
+        <span>Luxury vintage, found again</span>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>

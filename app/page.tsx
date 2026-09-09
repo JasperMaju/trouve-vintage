@@ -21,7 +21,7 @@ export default async function Home() {
         <nav className="nav navLeft" aria-label="Shop navigation">
           <a href="/shop">New arrivals</a>
           <a href="/shop">Shop</a>
-          <a href="/shop">Collections</a>
+          <a href="/archive">Archive</a>
         </nav>
         <a className="logo" href="/" aria-label="Trouvé home">
           TROUVÉ
@@ -34,11 +34,12 @@ export default async function Home() {
       </header>
       <nav className="mobileNav" aria-label="Mobile navigation">
         <a href="/shop">Shop</a>
+        <a href="/archive">Archive</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
       <footer className="homeFooter">
-        <span>Luxury vintage, thoughtfully found</span>
+        <span>Luxury vintage, found again</span>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>

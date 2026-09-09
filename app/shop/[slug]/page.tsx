@@ -1,6 +1,6 @@
 /* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { ProductPhoto } from '@/components/product-photo';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProduct, getCatalogProducts } from '@/lib/shopify';
 
@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <nav className="shopNav shopNavLeft" aria-label="Shop navigation">
           <a href="/shop">New arrivals</a>
           <a href="/shop">Shop</a>
-          <a href="/shop">Collections</a>
+          <a href="/archive">Archive</a>
         </nav>
         <a className="shopLogo" href="/" aria-label="Trouvé home">
           TROUVÉ
@@ -69,6 +69,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <nav className="shopMobileNav" aria-label="Mobile navigation">
         <a href="/shop">Shop</a>
+        <a href="/archive">Archive</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
@@ -78,15 +79,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </a>
 
       <article className="productLayout">
-        <div className="productHeroImage">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            priority
-            sizes="(max-width: 760px) 100vw, 58vw"
-          />
-        </div>
+        <ProductPhoto src={product.image} alt={product.imageAlt} />
 
         <div className="productInfo">
           <p className="productEyebrow">
@@ -134,7 +127,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </article>
 
       <footer className="shopFooter">
-        <span>Luxury vintage, thoughtfully found</span>
+        <span>Luxury vintage, found again</span>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>
