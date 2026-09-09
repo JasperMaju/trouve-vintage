@@ -1,6 +1,6 @@
+/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProduct, getCatalogProducts } from '@/lib/shopify';
 
@@ -35,13 +35,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) {
     return (
       <main className="shopPage productNotFound">
-        <Link className="shopLogo" href="/">
+        <a className="shopLogo" href="/">
           TROUVÉ
-        </Link>
+        </a>
         <h1>This piece could not be found.</h1>
-        <Link className="textLink" href="/shop">
+        <a className="textLink" href="/shop">
           Return to the collection
-        </Link>
+        </a>
       </main>
     );
   }
@@ -50,13 +50,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <main className="shopPage productPage">
       <header className="shopHeader">
         <nav className="shopNav shopNavLeft" aria-label="Shop navigation">
-          <Link href="/shop">New arrivals</Link>
-          <Link href="/shop">Shop</Link>
-          <Link href="/shop">Collections</Link>
+          <a href="/shop">New arrivals</a>
+          <a href="/shop">Shop</a>
+          <a href="/shop">Collections</a>
         </nav>
-        <Link className="shopLogo" href="/" aria-label="Trouvé home">
+        <a className="shopLogo" href="/" aria-label="Trouvé home">
           TROUVÉ
-        </Link>
+        </a>
         <nav
           className="shopNav shopNavRight"
           aria-label="Information navigation"
@@ -68,14 +68,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </header>
 
       <nav className="shopMobileNav" aria-label="Mobile navigation">
-        <Link href="/shop">Shop</Link>
+        <a href="/shop">Shop</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
 
-      <Link className="productBack" href="/shop">
+      <a className="productBack" href="/shop">
         ← Back to shop
-      </Link>
+      </a>
 
       <article className="productLayout">
         <div className="productHeroImage">

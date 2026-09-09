@@ -1,8 +1,9 @@
 'use client';
 
+/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
+
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import {
   Dialog,
   DialogClose,
@@ -90,7 +91,7 @@ export function SiteSearch({ products, className = '' }: SiteSearchProps) {
 
         <div className="searchResults">
           {results.map((product) => (
-            <Link
+            <a
               className="searchResult"
               href={`/shop/${product.slug}`}
               key={product.slug}
@@ -108,7 +109,7 @@ export function SiteSearch({ products, className = '' }: SiteSearchProps) {
               <span className="searchResultPrice">
                 {priceFormatter.format(product.price)}
               </span>
-            </Link>
+            </a>
           ))}
 
           {!results.length && (

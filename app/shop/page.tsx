@@ -1,6 +1,6 @@
+/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProducts } from '@/lib/shopify';
 
@@ -22,15 +22,15 @@ export default async function ShopPage() {
     <main className="shopPage">
       <header className="shopHeader">
         <nav className="shopNav shopNavLeft" aria-label="Shop navigation">
-          <Link href="/shop">New arrivals</Link>
-          <Link className="active" href="/shop" aria-current="page">
+          <a href="/shop">New arrivals</a>
+          <a className="active" href="/shop" aria-current="page">
             Shop
-          </Link>
-          <Link href="/shop">Collections</Link>
+          </a>
+          <a href="/shop">Collections</a>
         </nav>
-        <Link className="shopLogo" href="/" aria-label="Trouvé home">
+        <a className="shopLogo" href="/" aria-label="Trouvé home">
           TROUVÉ
-        </Link>
+        </a>
         <nav
           className="shopNav shopNavRight"
           aria-label="Information navigation"
@@ -42,9 +42,9 @@ export default async function ShopPage() {
       </header>
 
       <nav className="shopMobileNav" aria-label="Mobile navigation">
-        <Link className="active" href="/shop" aria-current="page">
+        <a className="active" href="/shop" aria-current="page">
           Shop
-        </Link>
+        </a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
@@ -62,7 +62,7 @@ export default async function ShopPage() {
       >
         {products.map((product, index) => (
           <article className="productCard" key={product.slug}>
-            <Link className="productCardLink" href={`/shop/${product.slug}`}>
+            <a className="productCardLink" href={`/shop/${product.slug}`}>
               <div className="productImageWrap">
                 <Image
                   className="productImage"
@@ -93,7 +93,7 @@ export default async function ShopPage() {
                   .filter(Boolean)
                   .join(' · ')}
               </p>
-            </Link>
+            </a>
           </article>
         ))}
       </section>

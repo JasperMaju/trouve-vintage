@@ -1,5 +1,5 @@
+/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import Image from 'next/image';
-import Link from 'next/link';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProducts } from '@/lib/shopify';
 
@@ -19,13 +19,13 @@ export default async function Home() {
       <div className="veil" />
       <header className="header">
         <nav className="nav navLeft" aria-label="Shop navigation">
-          <Link href="/shop">New arrivals</Link>
-          <Link href="/shop">Shop</Link>
-          <Link href="/shop">Collections</Link>
+          <a href="/shop">New arrivals</a>
+          <a href="/shop">Shop</a>
+          <a href="/shop">Collections</a>
         </nav>
-        <Link className="logo" href="/" aria-label="Trouvé home">
+        <a className="logo" href="/" aria-label="Trouvé home">
           TROUVÉ
-        </Link>
+        </a>
         <nav className="nav navRight" aria-label="Information navigation">
           <a href="mailto:inquiries@trouvevintage.co">About</a>
           <SiteSearch products={products} />
@@ -33,7 +33,7 @@ export default async function Home() {
         </nav>
       </header>
       <nav className="mobileNav" aria-label="Mobile navigation">
-        <Link href="/shop">Shop</Link>
+        <a href="/shop">Shop</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
