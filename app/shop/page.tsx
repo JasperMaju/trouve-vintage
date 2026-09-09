@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { products } from "@/lib/products";
+import { getCatalogProducts } from "@/lib/shopify";
 
 export const metadata: Metadata = {
   title: "Shop — Trouvé",
@@ -14,7 +14,9 @@ const priceFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const products = await getCatalogProducts();
+
   return (
     <main className="shopPage">
       <header className="shopHeader">
@@ -43,7 +45,7 @@ export default function ShopPage() {
       </section>
 
       <section className="productGrid" aria-label="Available pieces">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <article className="productCard" key={product.slug}>
             <div className="productImageWrap">
               <Image
@@ -51,8 +53,8 @@ export default function ShopPage() {
                 src={product.image}
                 alt={product.imageAlt}
                 fill
-                priority
-                sizes="(max-width: 760px) 100vw, 34vw"
+                sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 34vw"
+                loading={index === 0 ? "eager" : "lazy"}
               />
             </div>
             <div className="productDetails">
@@ -62,7 +64,11 @@ export default function ShopPage() {
               </div>
               <p className="productPrice">{priceFormatter.format(product.price)}</p>
             </div>
-            <p className="productMeta">{product.condition} · {product.dimensions} · {product.handleDrop} handle drop</p>
+            <p className="productMeta">
+              {[product.condition, product.dimensions, product.handleDrop && `${product.handleDrop} handle drop`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
           </article>
         ))}
       </section>

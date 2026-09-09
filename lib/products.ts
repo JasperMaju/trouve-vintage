@@ -11,6 +11,8 @@ export type Product = {
   handleDrop: string;
   image: string;
   imageAlt: string;
+  availableForSale?: boolean;
+  variantId?: string;
 };
 
 export const products: Product[] = [
@@ -23,8 +25,8 @@ export const products: Product[] = [
     price: 115,
     currency: "USD",
     condition: "Excellent vintage condition",
-    dimensions: '7\" W × 8\" H',
-    handleDrop: '7½\"',
+    dimensions: '7" W × 8" H',
+    handleDrop: '7½"',
     image: "/images/saks-velvet-evening-bag.png",
     imageAlt: "Multicolored velvet evening bag with black beaded fringe",
   },
