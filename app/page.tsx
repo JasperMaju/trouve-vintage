@@ -1,4 +1,4 @@
-/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
+
 import Image from 'next/image';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProducts } from '@/lib/shopify';
