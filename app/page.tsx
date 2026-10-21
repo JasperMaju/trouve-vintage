@@ -27,7 +27,7 @@ export default async function Home() {
           TROUVÉ
         </a>
         <nav className="nav navRight" aria-label="Information navigation">
-          <a href="mailto:inquiries@trouvevintage.co">About</a>
+          <a href="/about">About</a>
           <SiteSearch products={products} />
           <span>Bag (0)</span>
         </nav>
@@ -35,6 +35,7 @@ export default async function Home() {
       <nav className="mobileNav" aria-label="Mobile navigation">
         <a href="/shop">Shop</a>
         <a href="/archive">Archive</a>
+        <a href="/about">About</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>

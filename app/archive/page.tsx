@@ -29,7 +29,7 @@ export default async function ArchivePage() {
           className="shopNav shopNavRight"
           aria-label="Information navigation"
         >
-          <a href="mailto:inquiries@trouvevintage.co">About</a>
+          <a href="/about">About</a>
           <SiteSearch products={products} />
           <span>Bag (0)</span>
         </nav>
@@ -40,6 +40,7 @@ export default async function ArchivePage() {
         <a className="active" href="/archive" aria-current="page">
           Archive
         </a>
+        <a href="/about">About</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>

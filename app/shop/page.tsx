@@ -35,7 +35,7 @@ export default async function ShopPage() {
           className="shopNav shopNavRight"
           aria-label="Information navigation"
         >
-          <a href="mailto:inquiries@trouvevintage.co">About</a>
+          <a href="/about">About</a>
           <SiteSearch products={products} />
           <span>Bag (0)</span>
         </nav>
@@ -46,6 +46,7 @@ export default async function ShopPage() {
           Shop
         </a>
         <a href="/archive">Archive</a>
+        <a href="/about">About</a>
         <SiteSearch products={products} />
         <span>Bag (0)</span>
       </nav>
