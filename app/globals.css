@@ -256,6 +256,13 @@ input {
 .aboutStory p:last-child {
   margin-bottom: 0;
 }
+@media (max-width: 760px) {
+  .shopMobileNav,
+  .mobileNav {
+    flex-wrap: wrap;
+    row-gap: 0.8rem;
+  }
+}
 .catalogHeading {
   display: flex;
   justify-content: space-between;
