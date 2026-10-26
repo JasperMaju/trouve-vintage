@@ -71,30 +71,16 @@ export default async function ShopPage() {
                   src={product.image}
                   alt={product.imageAlt}
                   fill
-                  sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 42vw"
+                  sizes="260px"
                   loading={index === 0 ? 'eager' : 'lazy'}
                 />
               </div>
               <div className="productDetails">
-                <div>
-                  <p className="productLabel">
-                    {product.label} · {product.era}
-                  </p>
-                  <h2>{product.title}</h2>
-                </div>
+                <h2>{product.title}</h2>
                 <p className="productPrice">
                   {priceFormatter.format(product.price)}
                 </p>
               </div>
-              <p className="productMeta">
-                {[
-                  product.condition,
-                  product.dimensions,
-                  product.handleDrop && `${product.handleDrop} handle drop`,
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
-              </p>
             </a>
           </article>
         ))}
