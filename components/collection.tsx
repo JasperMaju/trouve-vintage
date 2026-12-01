@@ -38,10 +38,8 @@ export function ProductGrid({ products }: { products: Product[] }) {
 }
 
 export function Collection({ products }: { products: Product[] }) {
-  const [category, setCategory] = useState('');
   const [sort, setSort] = useState('newest');
-  const categories = [...new Set(products.map((p) => p.category))].sort();
-  const visible = products.filter((p) => !category || p.category === category);
+  const visible = [...products];
   if (sort !== 'newest')
     visible.sort((a, b) =>
       sort === 'low' ? a.price - b.price : b.price - a.price,
@@ -56,18 +54,6 @@ export function Collection({ products }: { products: Product[] }) {
       </section>
       <div className="collectionControls">
         <label>
-          Category{' '}
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="">All pieces</option>
-            {categories.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label>
           Sort by{' '}
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="newest">Newest</option>
@@ -75,16 +61,6 @@ export function Collection({ products }: { products: Product[] }) {
             <option value="high">Price: high to low</option>
           </select>
         </label>
-        {(category || sort !== 'newest') && (
-          <button
-            onClick={() => {
-              setCategory('');
-              setSort('newest');
-            }}
-          >
-            Reset
-          </button>
-        )}
       </div>
       {visible.length ? (
         <ProductGrid products={visible} />

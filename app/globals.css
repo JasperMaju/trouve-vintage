@@ -568,18 +568,17 @@ input {
   backdrop-filter: blur(4px);
 }
 .searchPanel {
-  top: 0;
-  left: 0;
-  width: 100%;
-  max-width: none;
-  min-height: 100svh;
-  max-height: 100svh;
-  transform: none;
-  translate: none;
+  position: fixed;
+  z-index: 51;
+  inset: min(7dvh, 4rem) 0 auto;
+  margin-inline: auto;
+  width: min(calc(100% - 2rem), 48rem);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 0 3vw 3rem;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 1.5rem;
   border-radius: 0;
   background: #f2efe8;
   color: #171613;
@@ -589,7 +588,7 @@ input {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 92px;
+  min-height: 64px;
   border-bottom: 1px solid rgba(23, 22, 19, 0.18);
 }
 .searchWordmark {
@@ -612,7 +611,7 @@ input {
   align-items: center;
   gap: 1rem;
   width: min(100%, 74rem);
-  margin: clamp(3rem, 7vw, 7rem) auto 0;
+  margin: 1.5rem auto 0;
   border-bottom: 1px solid #171613;
 }
 .searchField input {
@@ -623,7 +622,7 @@ input {
   color: inherit;
   outline: none;
   font-family: var(--font-display), serif;
-  font-size: clamp(2.35rem, 5vw, 5.5rem);
+  font-size: clamp(1.55rem, 4vw, 2.5rem);
   line-height: 1;
 }
 .searchField input::placeholder {
@@ -633,7 +632,7 @@ input {
   font-size: 2rem;
 }
 .searchField input::-webkit-search-cancel-button {
-  display: none;
+  cursor: pointer;
 }
 .searchSummary {
   display: flex;
@@ -797,13 +796,13 @@ input {
     padding: 0 1.2rem 2rem;
   }
   .searchTopline {
-    min-height: 82px;
+    min-height: 56px;
   }
   .searchField {
-    margin-top: 3rem;
+    margin-top: 1rem;
   }
   .searchField input {
-    font-size: 2.3rem;
+    font-size: 1.6rem;
   }
   .searchResult {
     grid-template-columns: 4.25rem 1fr;
