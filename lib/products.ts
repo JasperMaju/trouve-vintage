@@ -5,7 +5,11 @@ export type Product = {
   era: string;
   category: string;
   price: number;
-  currency: 'USD';
+  currency: string;
+  archived?: boolean;
+  photos?: {url: string; altText: string | null}[];
+  material?: string;
+  size?: string;
   condition: string;
   dimensions: string;
   handleDrop: string;

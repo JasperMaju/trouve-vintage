@@ -828,3 +828,20 @@ input {
     transition: none;
   }
 }
+.collectionControls, .footerLinks, .photoChoices { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.collectionControls { margin: 0 3vw 2rem; font-size: .9rem; }
+.collectionControls label { display: flex; align-items: center; gap: .5rem; }
+.collectionControls select { appearance: auto; background: transparent; border-bottom: 1px solid currentColor; padding: .45rem; color: inherit; }
+.collectionControls button, .bagLines button, .footerLinks a:hover { text-decoration: underline; }
+.footerLinks { font-size: .875rem; }
+.photoChoices { margin: .75rem 0; gap: .5rem; }
+.photoChoices img { width: 3.5rem; height: 4.5rem; object-fit: cover; }
+.photoChoices button[aria-pressed=true] { outline: 1px solid currentColor; outline-offset: 2px; }
+.inquiryLink, .servicePage .productCta { display: block; margin: 1rem 0; }
+.servicePage h2 { font: 1.65rem var(--font-display),serif; margin-top: 2rem; }
+.servicePage>a:first-child { display: inline-block; margin-bottom: 2rem; }
+.servicePage { overflow-wrap: anywhere; }
+.productCta:disabled { opacity:.55; }
+.bagLines { padding:0; list-style:none; }
+.bagLines li { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #bdb4a8; padding:1rem 0; }
+.bagLines small {display:block;}

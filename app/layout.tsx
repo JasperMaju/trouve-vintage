@@ -11,6 +11,8 @@ const display = Cormorant_Garamond({
 const sans = Inter({ variable: '--font-sans', subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://trouvevintage.co'),
+  openGraph: { title: 'Trouvé Vintage', description: 'A considered collection of rare and enduring vintage pieces.', images: ['/images/trouve-hero-v2.png'] },
   title: 'Trouvé — Luxury vintage, found again',
   description: 'A considered collection of rare and enduring vintage pieces.',
 };

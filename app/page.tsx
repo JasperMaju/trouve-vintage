@@ -1,3 +1,4 @@
+import { BagLink } from '@/components/bag';
 
 import Image from 'next/image';
 import { SiteSearch } from '@/components/site-search';
@@ -29,7 +30,7 @@ export default async function Home() {
         <nav className="nav navRight" aria-label="Information navigation">
           <a href="/about">About</a>
           <SiteSearch products={products} />
-          <span>Bag (0)</span>
+          <BagLink />
         </nav>
       </header>
       <nav className="mobileNav" aria-label="Mobile navigation">
@@ -37,10 +38,10 @@ export default async function Home() {
         <a href="/archive">Archive</a>
         <a href="/about">About</a>
         <SiteSearch products={products} />
-        <span>Bag (0)</span>
+        <BagLink />
       </nav>
       <footer className="homeFooter">
-        <span>Luxury vintage, found again</span>
+        <nav className="footerLinks" aria-label="Customer care"><a href="/contact">Contact</a><a href="/shipping-returns">Shipping &amp; returns</a></nav>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>

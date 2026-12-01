@@ -1,14 +1,13 @@
+import { BagLink } from '@/components/bag';
 /* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
-import { ProductPhoto } from '@/components/product-photo';
+import { Gallery } from '@/components/gallery';
+import { AddPiece } from '@/components/bag';
+import { money } from '@/lib/money';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProduct, getCatalogProducts } from '@/lib/shopify';
 
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
+
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,16 +20,14 @@ export async function generateMetadata({
   const product = await getCatalogProduct(slug);
 
   return product
-    ? { title: `${product.title} — Trouvé`, description: product.description }
+    ? { title: `${product.title} — Trouvé`, description: product.description, openGraph: { title: product.title, description: product.description, images: [product.image] } }
     : { title: 'Piece Not Found — Trouvé' };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const [product, products] = await Promise.all([
-    getCatalogProduct(slug),
-    getCatalogProducts(),
-  ]);
+  const products = await getCatalogProducts();
+  const product = products.find(p => p.slug === slug);
 
   if (!product) {
     return (
@@ -63,7 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         >
           <a href="/about">About</a>
           <SiteSearch products={products} />
-          <span>Bag (0)</span>
+          <BagLink />
         </nav>
       </header>
 
@@ -72,7 +69,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <a href="/archive">Archive</a>
         <a href="/about">About</a>
         <SiteSearch products={products} />
-        <span>Bag (0)</span>
+        <BagLink />
       </nav>
 
       <a className="productBack" href="/shop">
@@ -80,7 +77,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </a>
 
       <article className="productLayout">
-        <ProductPhoto src={product.image} alt={product.imageAlt} />
+        <Gallery product={product} />
 
         <div className="productInfo">
           <p className="productEyebrow">
@@ -88,7 +85,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </p>
           <h1>{product.title}</h1>
           <p className="productPagePrice">
-            {priceFormatter.format(product.price)}
+            {money(product.price, product.currency)}
           </p>
           <p className="productDescription">{product.description}</p>
 
@@ -110,13 +107,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div>
               <dt>Availability</dt>
               <dd>
-                {product.availableForSale ? 'Available' : 'Launching October 1'}
+                {product.archived ? 'Archived' : product.availableForSale === undefined ? 'Preview' : product.availableForSale ? 'Available' : 'Sold out'}
               </dd>
             </div>
+            {product.size && <div><dt>Size</dt><dd>{product.size}</dd></div>}
+            {product.material && <div><dt>Material</dt><dd>{product.material}</dd></div>}
           </dl>
 
+          {product.availableForSale && !product.archived && product.variantId && <AddPiece id={product.variantId} />}
           <a
-            className="productCta"
+            className="textLink inquiryLink"
             href={`mailto:inquiries@trouvevintage.co?subject=${encodeURIComponent(`Inquiry: ${product.title}`)}`}
           >
             Inquire about this piece
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </article>
 
       <footer className="shopFooter">
-        <span>Luxury vintage, found again</span>
+        <nav className="footerLinks" aria-label="Customer care"><a href="/contact">Contact</a><a href="/shipping-returns">Shipping &amp; returns</a></nav>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>

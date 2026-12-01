@@ -14,11 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import type { Product } from '@/lib/products';
 
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
+import { money } from '@/lib/money';
 
 type SiteSearchProps = {
   products: Product[];
@@ -107,7 +103,7 @@ export function SiteSearch({ products, className = '' }: SiteSearchProps) {
                 <h3>{product.title}</h3>
               </div>
               <span className="searchResultPrice">
-                {priceFormatter.format(product.price)}
+                {money(product.price, product.currency)}
               </span>
             </a>
           ))}

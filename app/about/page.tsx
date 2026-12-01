@@ -1,3 +1,4 @@
+import { BagLink } from '@/components/bag';
 /* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
 import { SiteSearch } from '@/components/site-search';
@@ -23,7 +24,7 @@ export default async function AboutPage() {
         <nav className="shopNav shopNavRight" aria-label="Information navigation">
           <a className="active" href="/about" aria-current="page">About</a>
           <SiteSearch products={products} />
-          <span>Bag (0)</span>
+          <BagLink />
         </nav>
       </header>
       <nav className="shopMobileNav" aria-label="Mobile navigation">
@@ -31,7 +32,7 @@ export default async function AboutPage() {
         <a href="/archive">Archive</a>
         <a className="active" href="/about" aria-current="page">About</a>
         <SiteSearch products={products} />
-        <span>Bag (0)</span>
+        <BagLink />
       </nav>
       <article className="aboutStory" aria-labelledby="about-title">
         <h1 id="about-title">About Trouvé</h1>
@@ -40,7 +41,7 @@ export default async function AboutPage() {
         <p>Founded in Los Angeles by siblings and shaped by a deep appreciation of fashion, art, and architecture, Trouvé is an evolving lens through which to rediscover objects worth finding again.</p>
       </article>
       <footer className="shopFooter">
-        <span>Luxury vintage, found again</span>
+        <nav className="footerLinks" aria-label="Customer care"><a href="/contact">Contact</a><a href="/shipping-returns">Shipping &amp; returns</a></nav>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>

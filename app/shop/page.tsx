@@ -1,6 +1,7 @@
+import { BagLink } from '@/components/bag';
 /* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Collection } from '@/components/collection';
 import { SiteSearch } from '@/components/site-search';
 import { getCatalogProducts } from '@/lib/shopify';
 
@@ -9,11 +10,7 @@ export const metadata: Metadata = {
   description: 'Shop one-of-one vintage pieces selected by Trouvé.',
 };
 
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-});
+
 
 export default async function ShopPage() {
   const products = await getCatalogProducts();
@@ -37,7 +34,7 @@ export default async function ShopPage() {
         >
           <a href="/about">About</a>
           <SiteSearch products={products} />
-          <span>Bag (0)</span>
+          <BagLink />
         </nav>
       </header>
 
@@ -48,46 +45,13 @@ export default async function ShopPage() {
         <a href="/archive">Archive</a>
         <a href="/about">About</a>
         <SiteSearch products={products} />
-        <span>Bag (0)</span>
+        <BagLink />
       </nav>
 
-      <section className="catalogHeading" aria-labelledby="catalog-title">
-        <h1 id="catalog-title">Shop</h1>
-        <span>
-          {products.length} {products.length === 1 ? 'piece' : 'pieces'}
-        </span>
-      </section>
-
-      <section
-        className={`productGrid ${products.length === 1 ? 'productGridSingle' : ''}`}
-        aria-label="Available pieces"
-      >
-        {products.map((product, index) => (
-          <article className="productCard" key={product.slug}>
-            <a className="productCardLink" href={`/shop/${product.slug}`}>
-              <div className="productImageWrap">
-                <Image
-                  className="productImage"
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  sizes="260px"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                />
-              </div>
-              <div className="productDetails">
-                <h2>{product.title}</h2>
-                <p className="productPrice">
-                  {priceFormatter.format(product.price)}
-                </p>
-              </div>
-            </a>
-          </article>
-        ))}
-      </section>
+      <Collection products={products.filter(p => !p.archived)} />
 
       <footer className="shopFooter">
-        <span>Luxury vintage, found again</span>
+        <nav className="footerLinks" aria-label="Customer care"><a href="/contact">Contact</a><a href="/shipping-returns">Shipping &amp; returns</a></nav>
         <span>Los Angeles · Est. 2026</span>
       </footer>
     </main>
