@@ -847,7 +847,29 @@ input {
 .servicePage h2 { font: 1.65rem var(--font-display),serif; margin-top: 2rem; }
 .servicePage>a:first-child { display: inline-block; margin-bottom: 2rem; }
 .servicePage { overflow-wrap: anywhere; }
+.policyCopy { white-space: pre-line; }
 .productCta:disabled { opacity:.55; }
 .bagLines { padding:0; list-style:none; }
 .bagLines li { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid #bdb4a8; padding:1rem 0; }
 .bagLines small {display:block;}
+.bagItem {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 1.25rem);
+  align-items: center;
+  min-width: 0;
+}
+.bagItem img {
+  flex: none;
+  width: clamp(3rem, 14vw, 4.5rem);
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: white;
+}
+.bagLines button {
+  flex: none;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.servicePage .bagSubtotal { margin: 1.25rem 0 0.5rem; }
+.servicePage .productCta { width: 100%; max-width: none; }

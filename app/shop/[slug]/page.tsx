@@ -124,6 +124,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="productNote">
             One of one · Thoughtfully sourced in Los Angeles
           </p>
+          {!product.archived && (
+            <p className="productNote">
+              <a className="textLink" href="/shipping-returns">Shipping &amp; final sale policy</a>
+            </p>
+          )}
         </div>
       </article>
 

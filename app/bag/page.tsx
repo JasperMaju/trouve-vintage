@@ -1,6 +1,9 @@
 import { BagContents } from '@/components/bag';
 import { getCatalogProducts, canOpenCheckout } from '@/lib/shopify';
-export const metadata = { title: 'Shopping bag — Trouvé' };
+export const metadata = {
+  title: 'Shopping bag — Trouvé',
+  robots: { index: false },
+};
 export default async function Bag() {
   const [products, checkoutOpen] = await Promise.all([
     getCatalogProducts(),

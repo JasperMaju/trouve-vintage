@@ -67,7 +67,7 @@ function tagValue(tags: string[], name: string, fallback: string) {
 }
 
 // Keep Shopify's paragraph and measurement breaks while rendering only text.
-function descriptionText(html: string) {
+function plainText(html: string) {
   let text = '';
   let hidden = false;
   const parser = new Parser({
@@ -89,6 +89,19 @@ function descriptionText(html: string) {
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+function productDescription(product: ShopifyProduct) {
+  // Suppress the draft instruction only while the original wording is present.
+  const description = plainText(product.descriptionHtml).replace(
+    'Vintage condition; any notable signs of wear should be described individually.',
+    'Vintage condition.',
+  );
+  if (product.images.nodes.length > 1) return description;
+  return description.replace(
+    'All subsequent images are photographs of the actual item. Please refer to these photographs for the most accurate representation of its color, texture, details, and condition.',
+    'Please contact us for photographs of the actual piece before ordering.',
+  );
 }
 
 function fromShopify(product: ShopifyProduct): Product {
@@ -117,7 +130,7 @@ function fromShopify(product: ShopifyProduct): Product {
     handleDrop: tagValue(product.tags, 'Handle drop', ''),
     image: product.featuredImage?.url || product.images.nodes[0]?.url || '',
     imageAlt: product.featuredImage?.altText || product.title,
-    description: descriptionText(product.descriptionHtml),
+    description: productDescription(product),
     availableForSale: variant?.availableForSale ?? false,
     variantId: variant?.id,
   };
@@ -198,42 +211,64 @@ export async function canOpenCheckout() {
       return false;
     // Some hosting proxies follow the redirect and report the original URL.
     const html = await response.text();
-    return !!html && !/shopify-section-password-footer|storefront_password|action=["']\/password["']/i.test(html);
+    return (
+      !!html &&
+      !/shopify-section-password-footer|storefront_password|action=["']\/password["']/i.test(
+        html,
+      )
+    );
   } catch {
     return false;
   }
 }
 
-export async function getPublishedPolicies(): Promise<
-  { title: string; url: string }[]
-> {
+type PublishedPolicies = {
+  shippingPolicy?: { body: string } | null;
+  refundPolicy?: { body: string } | null;
+  privacyPolicy?: { title: string; url: string } | null;
+  termsOfService?: { title: string; url: string } | null;
+};
+
+export async function getPublishedPolicies() {
   const domain = process.env.SHOPIFY_STORE_DOMAIN;
   const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
-  if (!domain || !token) return [];
+  if (!domain || !token) return null;
   try {
     const response = await fetch(
       'https://' + domain + '/api/2026-07/graphql.json',
       {
         method: 'POST',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
         headers: {
           'Content-Type': 'application/json',
           'X-Shopify-Storefront-Access-Token': token,
         },
         body: JSON.stringify({
-          query:
-            '{ shop { privacyPolicy { title url } termsOfService { title url } } }',
+          query: `{ shop {
+            shippingPolicy { body }
+            refundPolicy { body }
+            privacyPolicy { title url }
+            termsOfService { title url }
+          } }`,
         }),
       },
     );
-    if (!response.ok) return [];
-    type Policy = { title: string; url: string };
+    if (!response.ok) return null;
     const data = (await response.json()) as {
-      data?: { shop?: Record<string, Policy | null> };
+      data?: { shop?: PublishedPolicies };
     };
-    return Object.values(data.data?.shop ?? {}).filter(
-      (p): p is Policy => !!p && p.url.startsWith('https://'),
-    );
+    const shop = data.data?.shop;
+    if (!shop) return null;
+    return {
+      shipping: plainText(shop.shippingPolicy?.body ?? ''),
+      returns: plainText(shop.refundPolicy?.body ?? ''),
+      links: [shop.privacyPolicy, shop.termsOfService].filter(
+        (p): p is { title: string; url: string } =>
+          !!p?.url.startsWith('https://'),
+      ),
+    };
   } catch {
-    return [];
+    return null;
   }
 }

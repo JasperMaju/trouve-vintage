@@ -1,5 +1,5 @@
 'use client';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Product } from '@/lib/products';
 import { money } from '@/lib/money';
 
@@ -76,6 +76,14 @@ export function BagContents({
   const ids = useIds();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  useEffect(() => {
+    // Browsers can restore the disabled checkout button after Back from Shopify.
+    function onReturn(event: PageTransitionEvent) {
+      if (event.persisted) window.location.reload();
+    }
+    window.addEventListener('pageshow', onReturn);
+    return () => window.removeEventListener('pageshow', onReturn);
+  }, []);
   const lines = ids.map((id) => ({
     id,
     product: products.find((p) => p.variantId === id),
@@ -95,6 +103,7 @@ export function BagContents({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids }),
+        signal: AbortSignal.timeout(20000),
       });
       const result = (await response.json()) as {
         url?: string;
@@ -104,10 +113,15 @@ export function BagContents({
         throw new Error(
           result.message || 'Checkout is temporarily unavailable.',
         );
+      if (JSON.stringify(decode(snapshot())) !== JSON.stringify(ids)) {
+        throw new Error('Your bag changed. Review it before continuing.');
+      }
       window.location.assign(result.url);
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : 'Please try checkout again.',
+        error instanceof Error && error.name === 'Error'
+          ? error.message
+          : 'We couldn’t reach checkout. Please try again.',
       );
       setBusy(false);
     }
@@ -122,18 +136,22 @@ export function BagContents({
           <ul className="bagLines">
             {lines.map(({ id, product: p }) => (
               <li key={id}>
-                <div>
-                  {p ? (
-                    <a href={'/shop/' + p.slug}>{p.title}</a>
-                  ) : (
-                    'Unavailable piece'
-                  )}
-                  <small>
-                    {p && money(p.price, p.currency)}{' '}
-                    {(!p?.availableForSale || p.archived) && ' · Unavailable'}
-                  </small>
+                <div className="bagItem">
+                  {p && <img src={p.image} alt="" width="64" height="80" />}
+                  <div>
+                    {p ? (
+                      <a href={'/shop/' + p.slug}>{p.title}</a>
+                    ) : (
+                      'Unavailable piece'
+                    )}
+                    <small>
+                      {p && money(p.price, p.currency)}{' '}
+                      {(!p?.availableForSale || p.archived) && ' · Unavailable'}
+                    </small>
+                  </div>
                 </div>
                 <button
+                  aria-label={`Remove ${p?.title || 'unavailable piece'} from bag`}
                   disabled={busy}
                   onClick={() => {
                     try {
@@ -149,7 +167,7 @@ export function BagContents({
               </li>
             ))}
           </ul>
-          <p>
+          <p className="bagSubtotal">
             Subtotal:{' '}
             {[...totals]
               .map(([currency, total]) => money(total, currency))
@@ -169,9 +187,13 @@ export function BagContents({
                 className="productCta"
                 href={`mailto:inquiries@trouvevintage.co?subject=Trouv%C3%A9%20inquiry&body=${encodeURIComponent(
                   lines
-                    .map(({ product }) => product?.title)
+                    .map(
+                      ({ product }) =>
+                        product &&
+                        `${product.title}\nhttps://trouvevintage.co/shop/${product.slug}`,
+                    )
                     .filter(Boolean)
-                    .join('\n'),
+                    .join('\n\n'),
                 )}`}
               >
                 Inquire about my bag
