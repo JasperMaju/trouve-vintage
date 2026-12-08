@@ -11,8 +11,8 @@ export default async function Home() {
     <main className="home">
       <Image
         className="homeImage"
-        src="/images/trouve-hero-v2.png"
-        alt="Woman wearing a sculptural oxblood vintage dress in a sunlit courtyard"
+        src="/images/trouve-hillside.jpg"
+        alt="A woman in a white slip dress walks uphill toward an abstract sculpture under a blue sky."
         fill
         priority
         sizes="100vw"

@@ -1,4 +1,5 @@
 import { products as previewProducts, type Product } from '@/lib/products';
+import { Parser } from 'htmlparser2';
 
 const storefrontQuery = `
   query CatalogProducts($first: Int!, $after: String) {
@@ -9,7 +10,7 @@ const storefrontQuery = `
         title
         vendor
         productType
-        description
+        descriptionHtml
         tags
         images(first: 12) { nodes { url altText } }
         featuredImage {
@@ -39,7 +40,7 @@ type ShopifyProduct = {
   title: string;
   vendor: string;
   productType: string;
-  description: string;
+  descriptionHtml: string;
   tags: string[];
   images: { nodes: { url: string; altText: string | null }[] };
   featuredImage: { url: string; altText: string | null } | null;
@@ -65,13 +66,39 @@ function tagValue(tags: string[], name: string, fallback: string) {
   );
 }
 
+// Keep Shopify's paragraph and measurement breaks while rendering only text.
+function descriptionText(html: string) {
+  let text = '';
+  let hidden = false;
+  const parser = new Parser({
+    onopentag(name) {
+      if (name === 'script' || name === 'style') hidden = true;
+      if (name === 'br' || name === 'li') text += '\n';
+    },
+    ontext(value) {
+      if (!hidden) text += value.replace(/\s+/g, ' ');
+    },
+    onclosetag(name) {
+      if (name === 'script' || name === 'style') hidden = false;
+      if (['p', 'div', 'ul', 'ol', 'blockquote'].includes(name)) text += '\n\n';
+      if (/^h[1-6]$/.test(name) || name === 'tr') text += '\n';
+    },
+  });
+  parser.end(html);
+  return text
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function fromShopify(product: ShopifyProduct): Product {
   const variant = product.variants.nodes[0];
+  const vendor = product.vendor.trim();
 
   return {
     slug: product.handle,
     title: product.title,
-    label: product.vendor || 'Trouvé Vintage',
+    label: vendor && !/^my store$/i.test(vendor) ? vendor : 'Trouvé Vintage',
     era: tagValue(product.tags, 'Era', 'Vintage'),
     category: product.productType || 'Vintage',
     price: Number(
@@ -85,18 +112,12 @@ function fromShopify(product: ShopifyProduct): Product {
     photos: product.images.nodes,
     material: tagValue(product.tags, 'Material', ''),
     size: tagValue(product.tags, 'Size', ''),
-    condition: tagValue(
-      product.tags,
-      'Condition',
-      variant?.availableForSale ? 'Available' : 'Sold',
-    ),
-    dimensions: tagValue(product.tags, 'Dimensions', 'One of one'),
+    condition: tagValue(product.tags, 'Condition', ''),
+    dimensions: tagValue(product.tags, 'Dimensions', ''),
     handleDrop: tagValue(product.tags, 'Handle drop', ''),
-    image: product.featuredImage?.url || '/images/saks-velvet-evening-bag.png',
+    image: product.featuredImage?.url || product.images.nodes[0]?.url || '',
     imageAlt: product.featuredImage?.altText || product.title,
-    description:
-      product.description ||
-      'A one-of-one vintage piece selected by Trouvé for its beauty, character, and enduring appeal.',
+    description: descriptionText(product.descriptionHtml),
     availableForSale: variant?.availableForSale ?? false,
     variantId: variant?.id,
   };
@@ -149,7 +170,9 @@ export async function getCatalogProducts(): Promise<Product[]> {
       const liveProducts = payload.data?.products?.nodes;
 
       if (!liveProducts) throw new Error('Catalog unavailable');
-      items.push(...liveProducts.map(fromShopify));
+      items.push(
+        ...liveProducts.map(fromShopify).filter((product) => product.image),
+      );
       const page = payload.data?.products?.pageInfo;
       if (!page?.hasNextPage) break;
       if (!page.endCursor || page.endCursor === after)
@@ -159,6 +182,28 @@ export async function getCatalogProducts(): Promise<Product[]> {
     return items;
   } catch {
     throw new Error('The collection could not be loaded. Please try again.');
+  }
+}
+
+export async function isStorePrivate() {
+  const domain = process.env.SHOPIFY_STORE_DOMAIN;
+  if (!domain) return false;
+  // A locked Shopify store still issues valid cart URLs that lead to signup.
+  try {
+    const response = await fetch(`https://${domain}/`, {
+      redirect: 'manual',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(3000),
+    });
+    const location = response.headers.get('location');
+    await response.body?.cancel();
+    return (
+      !!location &&
+      /(^|\/)password\/?$/.test(new URL(location, `https://${domain}`).pathname)
+    );
+  } catch {
+    // Let Shopify's checkout handle transient failures of this optional check.
+    return false;
   }
 }
 

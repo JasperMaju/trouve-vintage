@@ -32,17 +32,17 @@ input {
 }
 .homeImage {
   object-fit: cover;
-  object-position: center;
-  transform: scale(1.015);
+  object-position: 50% 79%;
 }
 .veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(4, 4, 3, 0.4) 0%,
-    rgba(4, 4, 3, 0.03) 38%,
-    rgba(4, 4, 3, 0.28) 100%
+    rgba(5, 15, 29, 0.58),
+    transparent 26%,
+    transparent 75%,
+    rgba(16, 12, 8, 0.62)
   );
 }
 .header {
@@ -120,14 +120,15 @@ input {
 }
 @media (max-width: 760px) {
   .homeImage {
-    object-position: 61% center;
+    object-position: 40% 79%;
   }
   .veil {
     background: linear-gradient(
       180deg,
-      rgba(4, 4, 3, 0.48),
-      rgba(4, 4, 3, 0.02) 35%,
-      rgba(4, 4, 3, 0.42)
+      rgba(5, 15, 29, 0.56),
+      transparent 23%,
+      transparent 68%,
+      rgba(16, 12, 8, 0.8)
     );
   }
   .header {
@@ -147,10 +148,10 @@ input {
     z-index: 1;
     left: 0;
     right: 0;
-    bottom: 4.8rem;
+    bottom: 4.25rem;
     display: flex;
     justify-content: center;
-    gap: 1.7rem;
+    gap: clamp(0.5rem, 4vw, 1.7rem);
     font-size: 0.64rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
@@ -160,12 +161,10 @@ input {
     right: 1.2rem;
     bottom: 1.35rem;
     font-size: 0.67rem;
-  }
-  .homeFooter span:first-child {
-    display: none;
+    justify-content: center;
   }
   .homeFooter span:last-child {
-    margin-left: auto;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -174,6 +173,11 @@ input {
   }
 }
 
+@media (max-aspect-ratio: 1/2) {
+  .homeImage {
+    object-position: 36% center;
+  }
+}
 .shopPage {
   min-height: 100svh;
   background: #f2efe8;
@@ -483,6 +487,8 @@ input {
   letter-spacing: 0.05em;
 }
 .productDescription {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
   max-width: 34rem;
   margin: clamp(2rem, 4vw, 3.5rem) 0 2.25rem;
   color: rgba(23, 22, 19, 0.76);
@@ -718,8 +724,9 @@ input {
   .shopMobileNav {
     display: flex;
     justify-content: center;
-    gap: 1.7rem;
-    padding: 1.05rem 1.2rem;
+    gap: clamp(0.5rem, 3.5vw, 1.7rem);
+    padding: 1.05rem 0.5rem;
+    flex-wrap: wrap;
     border-bottom: 1px solid rgba(23, 22, 19, 0.18);
     font-size: 0.72rem;
     letter-spacing: 0.13em;

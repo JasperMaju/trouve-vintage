@@ -72,8 +72,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <BagLink />
       </nav>
 
-      <a className="productBack" href="/shop">
-        ← Back to shop
+      <a className="productBack" href={product.archived ? '/archive' : '/shop'}>
+        {product.archived ? 'Back to archive' : 'Back to shop'}
       </a>
 
       <article className="productLayout">
@@ -87,17 +87,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="productPagePrice">
             {money(product.price, product.currency)}
           </p>
-          <p className="productDescription">{product.description}</p>
+          {product.description && <p className="productDescription">{product.description}</p>}
 
           <dl className="productFacts">
-            <div>
+            {product.condition && <div>
               <dt>Condition</dt>
               <dd>{product.condition}</dd>
-            </div>
-            <div>
+            </div>}
+            {product.dimensions && <div>
               <dt>Dimensions</dt>
               <dd>{product.dimensions}</dd>
-            </div>
+            </div>}
             {product.handleDrop && (
               <div>
                 <dt>Handle drop</dt>

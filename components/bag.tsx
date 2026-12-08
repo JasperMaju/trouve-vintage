@@ -66,7 +66,13 @@ export function AddPiece({ id }: { id: string }) {
     </>
   );
 }
-export function BagContents({ products }: { products: Product[] }) {
+export function BagContents({
+  products,
+  storePrivate,
+}: {
+  products: Product[];
+  storePrivate: boolean;
+}) {
   const ids = useIds();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -79,7 +85,8 @@ export function BagContents({ products }: { products: Product[] }) {
   );
   const totals = new Map<string, number>();
   for (const { product: p } of lines)
-    if (p) totals.set(p.currency, (totals.get(p.currency) || 0) + p.price);
+    if (p?.availableForSale && !p.archived)
+      totals.set(p.currency, (totals.get(p.currency) || 0) + p.price);
   async function checkout() {
     setBusy(true);
     setMessage('');
@@ -152,13 +159,33 @@ export function BagContents({ products }: { products: Product[] }) {
           <a className="textLink" href="/shipping-returns">
             Shipping &amp; returns
           </a>
-          <button
-            className="productCta"
-            disabled={!eligible || busy}
-            onClick={checkout}
-          >
-            {busy ? 'Opening checkout…' : 'Continue to checkout'}
-          </button>
+          {storePrivate ? (
+            <>
+              <p>
+                Online checkout is currently closed. For questions about a
+                piece, email us.
+              </p>
+              <a
+                className="productCta"
+                href={`mailto:inquiries@trouvevintage.co?subject=Trouv%C3%A9%20inquiry&body=${encodeURIComponent(
+                  lines
+                    .map(({ product }) => product?.title)
+                    .filter(Boolean)
+                    .join('\n'),
+                )}`}
+              >
+                Inquire about my bag
+              </a>
+            </>
+          ) : (
+            <button
+              className="productCta"
+              disabled={!eligible || busy}
+              onClick={checkout}
+            >
+              {busy ? 'Opening checkout…' : 'Continue to checkout'}
+            </button>
+          )}
         </>
       )}
       {message && <p role="alert">{message}</p>}

@@ -126,7 +126,7 @@ export function SiteSearch({ products, className = '' }: SiteSearchProps) {
                 </div>
                 <div className="searchResultCopy">
                   <span>
-                    {product.label} · {product.era}
+                    {product.label} · {product.archived ? 'Archive' : product.era}
                   </span>
                   <h3>{product.title}</h3>
                 </div>
