@@ -1,4 +1,4 @@
-import { getCatalogProducts } from '@/lib/shopify';
+import { canOpenCheckout, getCatalogProducts } from '@/lib/shopify';
 const mutation = `mutation Checkout($lines: [CartLineInput!]!) {
   cartCreate(input: {lines: $lines}) {
     cart { checkoutUrl totalQuantity lines(first: 50) { nodes { quantity merchandise { ... on ProductVariant { id } } } } }
@@ -29,7 +29,12 @@ export async function POST(request: Request) {
   if (!domain || !token)
     return fail('Checkout is temporarily unavailable.', 503);
   try {
-    const products = await getCatalogProducts();
+    const [products, checkoutOpen] = await Promise.all([
+      getCatalogProducts(),
+      canOpenCheckout(),
+    ]);
+    if (!checkoutOpen)
+      return fail('Checkout is temporarily unavailable. Refresh your bag to inquire by email.', 503);
     if (
       !ids.every((id) =>
         products.some(

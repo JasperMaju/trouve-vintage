@@ -185,24 +185,21 @@ export async function getCatalogProducts(): Promise<Product[]> {
   }
 }
 
-export async function isStorePrivate() {
+export async function canOpenCheckout() {
   const domain = process.env.SHOPIFY_STORE_DOMAIN;
   if (!domain) return false;
   // A locked Shopify store still issues valid cart URLs that lead to signup.
   try {
     const response = await fetch(`https://${domain}/`, {
-      redirect: 'manual',
       cache: 'no-store',
       signal: AbortSignal.timeout(3000),
     });
-    const location = response.headers.get('location');
-    await response.body?.cancel();
-    return (
-      !!location &&
-      /(^|\/)password\/?$/.test(new URL(location, `https://${domain}`).pathname)
-    );
+    if (!response.ok || /\/password\/?$/.test(new URL(response.url).pathname))
+      return false;
+    // Some hosting proxies follow the redirect and report the original URL.
+    const html = await response.text();
+    return !!html && !/shopify-section-password-footer|storefront_password|action=["']\/password["']/i.test(html);
   } catch {
-    // Let Shopify's checkout handle transient failures of this optional check.
     return false;
   }
 }

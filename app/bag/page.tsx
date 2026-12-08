@@ -1,10 +1,10 @@
 import { BagContents } from '@/components/bag';
-import { getCatalogProducts, isStorePrivate } from '@/lib/shopify';
+import { getCatalogProducts, canOpenCheckout } from '@/lib/shopify';
 export const metadata = { title: 'Shopping bag — Trouvé' };
 export default async function Bag() {
-  const [products, storePrivate] = await Promise.all([
+  const [products, checkoutOpen] = await Promise.all([
     getCatalogProducts(),
-    isStorePrivate(),
+    canOpenCheckout(),
   ]);
   return (
     <main className="shopPage">
@@ -12,7 +12,7 @@ export default async function Bag() {
         <a className="shopLogo" href="/">
           TROUVÉ
         </a>
-        <BagContents products={products} storePrivate={storePrivate} />
+        <BagContents products={products} checkoutOpen={checkoutOpen} />
       </article>
     </main>
   );

@@ -68,10 +68,10 @@ export function AddPiece({ id }: { id: string }) {
 }
 export function BagContents({
   products,
-  storePrivate,
+  checkoutOpen,
 }: {
   products: Product[];
-  storePrivate: boolean;
+  checkoutOpen: boolean;
 }) {
   const ids = useIds();
   const [busy, setBusy] = useState(false);
@@ -159,7 +159,7 @@ export function BagContents({
           <a className="textLink" href="/shipping-returns">
             Shipping &amp; returns
           </a>
-          {storePrivate ? (
+          {!checkoutOpen ? (
             <>
               <p>
                 Online checkout is currently closed. For questions about a
