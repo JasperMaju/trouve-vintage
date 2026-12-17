@@ -107,6 +107,7 @@ function productDescription(product: ShopifyProduct) {
 function fromShopify(product: ShopifyProduct): Product {
   const variant = product.variants.nodes[0];
   const vendor = product.vendor.trim();
+  const price = variant?.price ?? product.priceRange.minVariantPrice;
 
   return {
     slug: product.handle,
@@ -114,11 +115,8 @@ function fromShopify(product: ShopifyProduct): Product {
     label: vendor && !/^my store$/i.test(vendor) ? vendor : 'Trouvé Vintage',
     era: tagValue(product.tags, 'Era', 'Vintage'),
     category: product.productType || 'Vintage',
-    price: Number(
-      (variant?.price ?? product.priceRange.minVariantPrice).amount,
-    ),
-    currency: (variant?.price ?? product.priceRange.minVariantPrice)
-      .currencyCode,
+    price: Number(price.amount),
+    currency: price.currencyCode,
     archived: product.tags.some(
       (tag) => tag.trim().toLowerCase() === 'archive',
     ),

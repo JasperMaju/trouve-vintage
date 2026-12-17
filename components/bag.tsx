@@ -137,6 +137,7 @@ export function BagContents({
             {lines.map(({ id, product: p }) => (
               <li key={id}>
                 <div className="bagItem">
+                  {/* oxlint-disable-next-line next/no-img-element -- This thumbnail uses the catalog image URL directly. */}
                   {p && <img src={p.image} alt="" width="64" height="80" />}
                   <div>
                     {p ? (

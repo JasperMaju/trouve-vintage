@@ -7,7 +7,7 @@ export type Product = {
   price: number;
   currency: string;
   archived?: boolean;
-  photos?: {url: string; altText: string | null}[];
+  photos?: { url: string; altText: string | null }[];
   material?: string;
   size?: string;
   condition: string;

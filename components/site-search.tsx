@@ -1,7 +1,5 @@
 'use client';
 
-/* oxlint-disable next/no-html-link-for-pages -- Hosted navigation requires full-document links. */
-
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Dialog as SearchDialog } from '@base-ui/react/dialog';
@@ -126,7 +124,8 @@ export function SiteSearch({ products, className = '' }: SiteSearchProps) {
                 </div>
                 <div className="searchResultCopy">
                   <span>
-                    {product.label} · {product.archived ? 'Archive' : product.era}
+                    {product.label} ·{' '}
+                    {product.archived ? 'Archive' : product.era}
                   </span>
                   <h3>{product.title}</h3>
                 </div>

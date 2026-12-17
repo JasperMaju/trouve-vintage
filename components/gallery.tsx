@@ -24,6 +24,7 @@ export function Gallery({ product }: { product: Product }) {
               aria-label={'View photo ' + (i + 1)}
               onClick={() => setIndex(i)}
             >
+              {/* oxlint-disable-next-line next/no-img-element -- Thumbnails use the catalog image URL directly. */}
               <img src={p.url} alt="" loading="lazy" />
             </button>
           ))}

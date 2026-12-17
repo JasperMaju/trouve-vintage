@@ -1,3 +1,4 @@
+import { StoreFooter } from '@/components/store-navigation';
 import { BagLink } from '@/components/bag';
 
 import Image from 'next/image';
@@ -40,10 +41,7 @@ export default async function Home() {
         <SiteSearch products={products} />
         <BagLink />
       </nav>
-      <footer className="homeFooter">
-        <nav className="footerLinks" aria-label="Customer care"><a href="/contact">Contact</a><a href="/shipping-returns">Shipping &amp; returns</a></nav>
-        <span>Los Angeles · Est. 2026</span>
-      </footer>
+      <StoreFooter home />
     </main>
   );
 }

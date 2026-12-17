@@ -1,14 +1,26 @@
 import { canOpenCheckout, getCatalogProducts } from '@/lib/shopify';
-const mutation = `mutation Checkout($lines: [CartLineInput!]!) {
+
+const createCartMutation = `mutation Checkout($lines: [CartLineInput!]!) {
   cartCreate(input: {lines: $lines}) {
-    cart { checkoutUrl totalQuantity lines(first: 50) { nodes { quantity merchandise { ... on ProductVariant { id } } } } }
+    cart {
+      checkoutUrl
+      totalQuantity
+      lines(first: 50) {
+        nodes {
+          quantity
+          merchandise { ... on ProductVariant { id } }
+        }
+      }
+    }
     userErrors { message }
     warnings { message }
   }
 }`;
+
 function fail(message: string, status: number) {
   return Response.json({ message }, { status });
 }
+
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
   if (origin && new URL(request.url).origin !== origin)
@@ -24,8 +36,8 @@ export async function POST(request: Request) {
     new Set(ids).size !== ids.length
   )
     return fail('Please review your bag.', 400);
-  const domain = process.env.SHOPIFY_STORE_DOMAIN,
-    token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
+  const domain = process.env.SHOPIFY_STORE_DOMAIN;
+  const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
   if (!domain || !token)
     return fail('Checkout is temporarily unavailable.', 503);
   try {
@@ -34,7 +46,10 @@ export async function POST(request: Request) {
       canOpenCheckout(),
     ]);
     if (!checkoutOpen)
-      return fail('Checkout is temporarily unavailable. Refresh your bag to inquire by email.', 503);
+      return fail(
+        'Checkout is temporarily unavailable. Refresh your bag to inquire by email.',
+        503,
+      );
     if (
       !ids.every((id) =>
         products.some(
@@ -56,7 +71,7 @@ export async function POST(request: Request) {
           'X-Shopify-Storefront-Access-Token': token,
         },
         body: JSON.stringify({
-          query: mutation,
+          query: createCartMutation,
           variables: {
             lines: ids.map((merchandiseId) => ({ merchandiseId, quantity: 1 })),
           },
